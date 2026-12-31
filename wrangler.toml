@@ -1,0 +1,12 @@
+name = "tesla-public-proxy"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Create this KV namespace in Cloudflare Dashboard or via CLI
+[[kv_namespaces]]
+binding = "TESLA_KV"
+id = "2895bd4b22c948b9ad1e53858192912c"
+
+# Poll every 15 minutes (approx. 2,880 calls/month max, much less when asleep)
+[triggers]
+crons = ["*/15 * * * *"]
